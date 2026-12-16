@@ -11,33 +11,37 @@
 class Solution {
 public:
     ListNode* removeNthFromEnd(ListNode* head, int n) {
-        if ( head == NULL){
-            return NULL;
-        }
-        if(head -> next == NULL){
-            return NULL;
-        }
-       ListNode* curr = head;
-        int count = 0;
-        while ( curr != NULL ){
-            curr = curr -> next;
-            count++;
-        }
-        int N = count - n + 1;
-        cout << count << " ";
-        cout << n << "  ";
-        cout << N;
         
-    ListNode* temp = head;
-    for ( int i = 1 ; i < N-1 ; i++ ){
-        temp = temp -> next;
-    }
-    if (N== 1) {
-        head = head -> next;
-    }
-    else {temp -> next = temp -> next -> next;
-    }
-    return head;
-    }
+        if (head -> next == nullptr){
+            return nullptr;
+        }
+
+
+
+
+        int count = 0 ; 
+        ListNode* temp = head;
+        while(temp != nullptr){
+            count++;
+            temp = temp -> next;
+        }
+        cout << count;
+        int index = count - n;
+        cout << index;
+
+        if (index == 0 ){
+            return head -> next;
+        }
+
+        ListNode* prev = nullptr;
+        ListNode* curr = head;
+        for( int i = 1 ; i <= index ; i++){
+            prev = curr;
+            curr = curr -> next;
+
+        }
+        prev -> next = curr -> next;
+        return head;
+        }
     
 };
