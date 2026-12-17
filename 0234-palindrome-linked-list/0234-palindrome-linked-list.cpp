@@ -11,21 +11,31 @@
 class Solution {
 public:
     bool isPalindrome(ListNode* head) {
+        ListNode* prev = nullptr;
         ListNode* curr = head;
-        vector<int> arr;
-        while ( curr != nullptr){
-            arr.push_back(curr-> val);
-            curr = curr-> next;
+        ListNode* after;
+        ListNode* fast = head;
+        while(fast != nullptr && fast -> next != nullptr ){
+            fast = fast -> next -> next;
+            after = curr -> next;
+            curr -> next = prev;
+            prev = curr;
+            curr = after;
+            
         }
-        int n = arr.size();
 
-        for (int i = n-1; i >= 0 ; i--){
-            int temp = head -> val;
-            if (arr[i] != temp ){
+         if(fast != nullptr){
+            curr = curr->next;
+        }
+
+        while(curr != nullptr){
+            if(prev -> val != curr -> val){
                 return false;
             }
-            head = head-> next;
+            prev = prev -> next;
+            curr = curr -> next;
         }
+
         return true;
     }
 };
